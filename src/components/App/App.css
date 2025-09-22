@@ -1,0 +1,9 @@
+#root {
+  margin: auto;
+  min-width: 70%;
+  padding: 2rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}

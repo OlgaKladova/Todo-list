@@ -1,0 +1,45 @@
+.task {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    background-color: transparent;
+}
+
+.checkbox {
+    border-radius: 8px;
+    border: 1px solid var(--accent-color);
+}
+
+.text {
+    border: none;
+    background: transparent;
+    padding: 0.6em 1rem;
+    flex: 1;
+}
+
+.text:disabled {
+    background: transparent;
+}
+
+.button_edit, .button_delete {
+    border-radius: 8px;
+    border: none;
+    width: 1rem;
+    height: 1rem;
+    background-color: transparent;
+    cursor: pointer;
+}
+
+.button_edit {
+    background-image: url('../../assets/pen.svg');
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.button_delete {
+    background-image: url('../../assets/trash.svg');
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+}
