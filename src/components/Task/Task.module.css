@@ -18,11 +18,23 @@
     flex: 1;
 }
 
+.text_editing {
+    border-radius: 8px;
+    background-color: var(--accent-color);
+}
+
+.text:focus,
+.text:focus-visible {
+    outline: none;
+}
+
 .text:disabled {
     background: transparent;
 }
 
-.button_edit, .button_delete {
+.button_edit,
+.button_save, 
+.button_delete {
     border-radius: 8px;
     border: none;
     width: 1rem;
@@ -33,6 +45,13 @@
 
 .button_edit {
     background-image: url('../../assets/pen.svg');
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.button_save {
+    background-image: url('../../assets/check-mark.svg');
     background-size: contain;
     background-position: center;
     background-repeat: no-repeat;

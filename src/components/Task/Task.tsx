@@ -5,6 +5,8 @@ import { useContext, useEffect, useState } from "react";
 export function Task({...task}: TTask) {
     const { tasks, setTasks } = useContext(TaskContext);
     const [status, setStatus] = useState(task.status);
+    const [editing, setEditing] = useState(false);
+    const [taskValue, setTaskValue] = useState(task.value);
 
     const handleTaskStatusChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         event.preventDefault();
@@ -13,7 +15,7 @@ export function Task({...task}: TTask) {
         setTasks(newTasks);
         localStorage.setItem('tasks', JSON.stringify(newTasks));
     }
-    
+
     const handleTaskDelete = (event: React.MouseEvent) => {
         event.preventDefault();
         const newTasks = tasks.filter(t => t.id !== task.id);
@@ -23,13 +25,29 @@ export function Task({...task}: TTask) {
 
     const handleTaskEdit = (event: React.MouseEvent) => {
         event.preventDefault();
-
+        setEditing(!editing);
         console.log('edit');
+    }
+
+    const handleTaskChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        event.preventDefault();
+        setTaskValue(event.target.value);
+    }
+
+    const handleTaskSave = (event: React.MouseEvent) => {
+        event.preventDefault();
+        const newTasks = tasks.map(t => t.id === task.id ? {...t, value: taskValue} : t);
+        setTasks(newTasks);
+        localStorage.setItem('tasks', JSON.stringify(newTasks));
+        setEditing(!editing);
     }
 
     useEffect(() => {
         setStatus(task.status);
     }, [task.status]);
+
+    useEffect(() => {
+    }, [editing]);
 
     return (
         <form className={styles.task}>
@@ -40,16 +58,16 @@ export function Task({...task}: TTask) {
                 checked={status}>
             </input>
             <input 
-                className={styles.text}
+                className={styles.text + ' ' + (editing ? styles.text_editing : '')}
                 type="text" 
-                value={task.value} 
-                onChange={(e) => task.value = e.target.value}
-                disabled
+                value={taskValue} 
+                onChange={handleTaskChange}
+                disabled = {!editing}
             />
             <button 
-                className={styles.button_edit} 
+                className={editing ? styles.button_save : styles.button_edit} 
                 type="button"
-                onClick={handleTaskEdit}>
+                onClick={editing ? handleTaskSave : handleTaskEdit}>
             </button>
             <button 
                 className={styles.button_delete} 
