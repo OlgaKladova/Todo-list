@@ -9,7 +9,7 @@
     border-radius: 8px;
     padding: 0.6em 1rem;
     background-color: #181a20;
-    min-width: 75%;
+    min-width: calc(100% - 132px);
 }
 
 .input:hover {

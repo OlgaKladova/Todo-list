@@ -1,8 +1,5 @@
 .list {
     list-style: none;
-    background: #1e202a;
-    border-radius: 8px;
-    padding: 20px;
     display: flex;
     flex-direction: column;
     gap: 10px;

@@ -1,6 +1,5 @@
 import { useContext, useState, type ChangeEvent, type SyntheticEvent } from "react";
 import styles from "./Form.module.css";
-import { faker } from '@faker-js/faker';
 import { TaskContext } from "../TaskContext";
 
 export function Form() {
@@ -12,7 +11,7 @@ export function Form() {
     };
     const handleSubmit = (event: SyntheticEvent) => {
         event.preventDefault();
-        const newTasks = [...tasks, { id: faker.string.uuid(), value, status: false }];
+        const newTasks = [...tasks, { id: crypto.randomUUID(), value, status: false }];
         setTasks(newTasks);
         localStorage.setItem('tasks', JSON.stringify(newTasks));
         setValue('');

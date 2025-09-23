@@ -1,19 +1,14 @@
 import { Task } from "../Task/Task";
-import { TaskContext } from "../TaskContext";
+import type { TTask } from "../TaskContext";
 import styles from "./List.module.css";
-import { useContext } from "react";
 
-export function List() {
-    const { tasks } = useContext(TaskContext);
-
-    if (!tasks) return null;
-
+export function List({tasks}: {tasks: TTask[]}) {
     const listItems = tasks.map(task => 
         <li key={task.id}>
             <Task {...task}/>
         </li>
     );
-    
+
     return (
         <ul className={styles.list}>
             {listItems}

@@ -1,0 +1,21 @@
+.section{
+    display: flex; 
+    flex-direction: column;
+    gap: 20px; 
+    background: #1e202a;
+    color: coral;
+    border-radius: 8px; 
+    padding: 20px;
+}
+
+.section_footer{
+    display: flex; 
+    justify-content: space-between;
+    font-size: 0.8rem;
+}
+
+@media (max-width: 768px) {
+    .section{
+        padding: 10px;
+    }
+}
